@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo/logo.png" width="120" alt="My Subscription logo"></p>
+
 # My Subscription
 
 ![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?logo=flutter&logoColor=white) ![Dart](https://img.shields.io/badge/Dart-3.x-0175C2?logo=dart&logoColor=white) ![Platform](https://img.shields.io/badge/Platform-Android-3DDC84?logo=android&logoColor=white) ![Status](https://img.shields.io/badge/Status-Student%20Project-blue)

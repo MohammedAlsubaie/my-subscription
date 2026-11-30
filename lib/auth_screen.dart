@@ -108,22 +108,22 @@ class _AuthScreenState extends State<AuthScreen> {
               ),
               const SizedBox(height: 8),
               Center(
-                child: Container(
-                  width: 88,
-                  height: 88,
+                child: DecoratedBox(
                   decoration: BoxDecoration(
-                    gradient: LinearGradient(colors: p.gradient),
-                    borderRadius: BorderRadius.circular(28),
+                    borderRadius: BorderRadius.circular(24),
                     boxShadow: [
                       BoxShadow(
-                        color: p.gradient.first.withAlpha(80),
+                        color: Colors.black.withAlpha(70),
                         blurRadius: 24,
                         offset: const Offset(0, 10),
                       ),
                     ],
                   ),
-                  child: const Icon(Icons.subscriptions_rounded,
-                      color: Colors.white, size: 44),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(24),
+                    child: Image.asset('assets/logo/logo.png',
+                        width: 96, height: 96),
+                  ),
                 ),
               ),
               const SizedBox(height: 24),

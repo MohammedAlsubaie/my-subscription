@@ -25,6 +25,16 @@ jobs:
       - name: Add web support if missing
         run: |
           if [ ! -d web ]; then flutter create --platforms=web --project-name mysub .; fi
+      - name: Apply app logo to web icons
+        run: |
+          pip install pillow
+          python3 - <<'PY'
+          from PIL import Image
+          im = Image.open('assets/logo/logo.png').convert('RGBA')
+          for n, s in [('Icon-192.png',192),('Icon-512.png',512),('Icon-maskable-192.png',192),('Icon-maskable-512.png',512)]:
+              im.resize((s, s), Image.LANCZOS).save('web/icons/' + n)
+          im.resize((64, 64), Image.LANCZOS).save('web/favicon.png')
+          PY
       - run: flutter pub get
       - run: flutter build web --release --base-href /my-subscription/
       - uses: actions/upload-pages-artifact@v3

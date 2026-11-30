@@ -86,6 +86,30 @@ class SubscriptionTile extends StatelessWidget {
     return '${context.tr('renews')} ${formatShort(s.nextRenewal, ar: context.isAr)}';
   }
 
+  /// Plain text normally; a colored badge when the renewal is close.
+  Widget _statusLine(BuildContext context, AppPalette p, bool soon) {
+    final s = subscription;
+    final near = s.active && s.daysLeft <= 7;
+    if (!near) {
+      return Text(
+        _subtitle(context),
+        style: TextStyle(color: p.subtext, fontSize: 13),
+      );
+    }
+    final c = soon ? p.danger : const Color(0xFFF59E0B);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+      decoration: BoxDecoration(
+        color: c.withAlpha(36),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Text(
+        _subtitle(context),
+        style: TextStyle(color: c, fontSize: 12, fontWeight: FontWeight.w600),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final p = AppPalette.of(context);
@@ -132,13 +156,7 @@ class SubscriptionTile extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 3),
-                    Text(
-                      _subtitle(context),
-                      style: TextStyle(
-                        color: soon ? p.danger : p.subtext,
-                        fontSize: 13,
-                      ),
-                    ),
+                    _statusLine(context, p, soon),
                   ],
                 ),
               ),

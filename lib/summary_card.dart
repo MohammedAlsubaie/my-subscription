@@ -43,7 +43,7 @@ class SummaryCard extends StatelessWidget {
                   style: const TextStyle(color: Colors.white, fontSize: 16),
                 ),
                 const SizedBox(height: 6),
-                _Money(value: monthly, size: 36),
+                _Money(value: monthly, size: 40),
                 const SizedBox(height: 2),
                 Text(
                   context.tr('perMonth'),
@@ -52,16 +52,24 @@ class SummaryCard extends StatelessWidget {
               ],
             ),
           ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              _Money(value: yearly, size: 24),
-              const SizedBox(height: 2),
-              Text(
-                context.tr('perYear'),
-                style: const TextStyle(color: Color(0xCCFFFFFF), fontSize: 15),
-              ),
-            ],
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            decoration: BoxDecoration(
+              color: Colors.white.withAlpha(36),
+              borderRadius: BorderRadius.circular(18),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                _Money(value: yearly, size: 22),
+                const SizedBox(height: 2),
+                Text(
+                  context.tr('perYear'),
+                  style:
+                      const TextStyle(color: Color(0xCCFFFFFF), fontSize: 14),
+                ),
+              ],
+            ),
           ),
         ],
       ),

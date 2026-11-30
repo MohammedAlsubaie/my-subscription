@@ -26,15 +26,15 @@ class AppPalette {
   });
 
   static const AppPalette dark = AppPalette(
-    bg: Color(0xFF0E1525),
-    surface: Color(0xFF1B2437),
+    bg: Color(0xFF0B0B0F),
+    surface: Color(0xFF17171F),
     text: Color(0xFFEAF0FB),
     subtext: Color(0xFF9AA7BD),
-    accent: Color(0xFF8B8DF5),
-    avatarBg: Color(0xFF0F5A82),
+    accent: Color(0xFF8B7CFF),
+    avatarBg: Color(0xFF1E2A33),
     avatarIcon: Color(0xFFFFFFFF),
     danger: Color(0xFFE5484D),
-    gradient: [Color(0xFF5B4BE0), Color(0xFF0EA5E9)],
+    gradient: [Color(0xFF6D5EF5), Color(0xFF1FB5A8)],
   );
 
   static const AppPalette light = AppPalette(
@@ -46,7 +46,7 @@ class AppPalette {
     avatarBg: Color(0xFFDCEBFF),
     avatarIcon: Color(0xFF1D6FA5),
     danger: Color(0xFFE5484D),
-    gradient: [Color(0xFF6C5CE7), Color(0xFF38BDF8)],
+    gradient: [Color(0xFF6D5EF5), Color(0xFF1FB5A8)],
   );
 
   static AppPalette of(BuildContext context) =>

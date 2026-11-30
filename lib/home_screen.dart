@@ -34,6 +34,9 @@ class _HomeScreenState extends State<HomeScreen> {
   late final StorageService _storage = StorageService(widget.user.id);
   List<Subscription> _items = [];
   bool _loading = true;
+  final _addKey = GlobalKey();
+  final _settingsKey = GlobalKey();
+  final _helpKey = GlobalKey();
   String _filter = 'all';
   List<String> _groups = [...kGroups];
 
@@ -54,8 +57,13 @@ class _HomeScreenState extends State<HomeScreen> {
     });
     if (!await onboardingSeen(widget.user.id)) {
       await markOnboardingSeen(widget.user.id);
-      if (mounted) await showOnboarding(context);
+      WidgetsBinding.instance.addPostFrameCallback((_) => _showGuide());
     }
+  }
+
+  void _showGuide() {
+    if (!mounted) return;
+    showOnboarding(context, [_addKey, _settingsKey, _helpKey]);
   }
 
   Future<void> _persist() => _storage.save(_items);
@@ -303,9 +311,10 @@ class _HomeScreenState extends State<HomeScreen> {
         title: Text(context.tr('appTitle')),
         actions: [
           IconButton(
+            key: _helpKey,
             tooltip: context.tr('guide'),
             icon: const Icon(Icons.help_outline_rounded),
-            onPressed: () => showOnboarding(context),
+            onPressed: _showGuide,
           ),
           IconButton(
             tooltip: context.tr('logout'),
@@ -313,6 +322,7 @@ class _HomeScreenState extends State<HomeScreen> {
             onPressed: _confirmLogout,
           ),
           IconButton(
+            key: _settingsKey,
             tooltip: context.tr('settings'),
             icon: const Icon(Icons.tune_rounded),
             onPressed: () => showSettingsSheet(context, widget.settings),
@@ -321,6 +331,7 @@ class _HomeScreenState extends State<HomeScreen> {
         ],
       ),
       floatingActionButton: FloatingActionButton(
+        key: _addKey,
         onPressed: () => _openForm(),
         child: const Icon(Icons.add_rounded, size: 32),
       ),

@@ -12,6 +12,7 @@ import 'settings_sheet.dart';
 import 'subscription_tile.dart';
 import 'summary_card.dart';
 import 'subscription_form_screen.dart';
+import 'onboarding.dart';
 
 class HomeScreen extends StatefulWidget {
   final SettingsController settings;
@@ -51,6 +52,10 @@ class _HomeScreenState extends State<HomeScreen> {
       _groups = groups;
       _loading = false;
     });
+    if (!await onboardingSeen(widget.user.id)) {
+      await markOnboardingSeen(widget.user.id);
+      if (mounted) await showOnboarding(context);
+    }
   }
 
   Future<void> _persist() => _storage.save(_items);
@@ -297,6 +302,11 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(
         title: Text(context.tr('appTitle')),
         actions: [
+          IconButton(
+            tooltip: context.tr('guide'),
+            icon: const Icon(Icons.help_outline_rounded),
+            onPressed: () => showOnboarding(context),
+          ),
           IconButton(
             tooltip: context.tr('logout'),
             icon: const Icon(Icons.logout_rounded),
